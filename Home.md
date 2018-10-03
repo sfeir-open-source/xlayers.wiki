@@ -74,8 +74,9 @@ The SketchContainer and TreeView will use the same layer hierarchy as the sketch
 .
 +-- SketchContainer
     +-- TreeViwer
+        ...
     +-- SketchPage
        +-- SketchLayer
            +-- SketchLayer
-               +-- ...
+               ...
 ```
