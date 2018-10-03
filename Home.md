@@ -17,9 +17,90 @@ Those imported by the editor component to compose the final view page.
 
 ## Sketch file processing
 
-The SketchContainer component is responsible for listening to the input file emitted by SketchDropZone and then delegate the file to the SketchService for processing.
+The SketchContainer component is responsible for listening to the input file emitted by SketchDropZone.
+
+sketch-dropzone.component.ts
+```typescript
+@Component({
+  ...
+  template: `
+    ...
+      <button color="primary" class="mat-headline" mat-button (click)="openFileBrowser()">BROWSE FILES</button>
+      <sketch-select-demo-files [error]="selectedDemoFileError" (changed)="openSelectedDemoFile($event)"></sketch-select-demo-files>
+    ...
+  `
+  ...
+})
+export class SketchDropzoneComponent implements OnInit, OnChanges {
+  ...
+  @Output() changed: EventEmitter<File> = new EventEmitter();  
+  ...
+  onFileChange(inputEvent: any | File) {
+    let file;
+    if (!inputEvent.target) {
+      file = inputEvent as File;
+    } else {
+      const files = inputEvent.target.files || inputEvent.dataTransfer.files;
+      if (!files.length) {
+        return;
+      }
+      file = files[0];
+    }
+
+    if (file.name.endsWith('.sketch')) {
+      this.changed.emit(file);
+    }
+  }
+}
+```
+
+And then delegate the file to the SketchService for processing.
+
+sketch-container.component.ts
+```typescript
+@Component({
+  ...
+  template: `
+    ...
+      <sketch-dropzone (changed)="onFileSelected($event)"></sketch-dropzone>
+    ...
+  `
+  ...
+})
+export class SketchContainerComponent implements OnInit {
+  constructor(private service: SketchService, private store: Store) {}
+  ...
+  ngOnInit() {
+    this.store.select(UiState.currentPage).subscribe(currentPage => {
+      this.currentPage = currentPage;
+    });
+  }
+  ...
+  async onFileSelected(file: File) {
+    try {
+      this.data = await this.service.process(file);
+      this.store.dispatch(new CurrentFile(this.data));
+    } catch (e) {
+      console.error(e);
+    }
+  }
+  ...
+}
+```
+
+sketch.service.ts
+```typescript
+  ...
+  async process(file: File) {
+    this._data = await this.sketch2Json(file);
+    this.parseColors(this._data.pages);
+    return this._data;
+  }
+  ...
+```
 
 A Sketch file type is a zip container composed of a recurrent folder structure as:
+
 ```
 .
 +-- pages/
@@ -31,6 +112,7 @@ A Sketch file type is a zip container composed of a recurrent folder structure a
 ```
 
 The meta.json file is the entrypoint of the file responsible of describing the sketch project. And referencing all pages files present in the pages folder by their hash at the "pagesAndArtboards" key.
+
 ```json
 {
   ...
