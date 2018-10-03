@@ -5,9 +5,8 @@ In application development, especially in web development. We tend to create a g
 # What is xLayers for ?
 
 xLayer is designed to do the following:
-* Make web front development more accessible for the pure designer
-* Automatically generate the standard code
-* Build and test faster with less technical approach
+* Focus on added value rather than writing framework specific code
+* Make framework migrations easier
 
 # How do xLayers work ?
 
@@ -34,14 +33,14 @@ A Sketch file type is a zip container composed of a recurrent folder structure a
 The meta.json file is the entrypoint of the file responsible of describing the sketch project. And referencing all pages files present in the pages folder by their hash at the "pagesAndArtboards" key.
 ```json
 {
-  [...]
+  ...
   "pagesAndArtboards": {
     "*": {
       "name": "String",
       "artboards": {}
     }
   },
-  [...]
+  ...
 }
 ```
 
@@ -50,7 +49,7 @@ The page file include a root object defining the page information and a recursiv
 ```json
 {
   "_class": "String",
-  [...]
+  ...
   "frame": {
     "_class": "String",
     "constrainProportions": "Boolean",
@@ -59,26 +58,27 @@ The page file include a root object defining the page information and a recursiv
     "x": "Number",
     "y": "Number"
   },
-  [...]
+  ...
   "style": {
     "_class": "style",
-    [...]
+    ...
   },
   "layers": {
     "_class": "group",
-    [...]
+    ...
     "layers": {
-      [...]
+      ...
     }
   }
+  ...
 }
 ```
 
 ## Sketch displayer
 
-The previously parsed sketch file is then emitted in the state of the application listened to by SketchContainer and TreeView components.
+The previously parsed sketch file is then dispatched by the UIState listened to by SketchContainer and TreeView components.
 
-The SketchContainer and TreeView will use the same layer hierarchy as the sketch file to, on the SketchContainer side display form in the canvas with SketchLayer and SketchPage and on the TreeView side as a the folder structure on the sidebar.
+The SketchContainer and TreeView will use the same layer hierarchy as the sketch file to, on the SketchContainer side the layers will be displayed using form in a canvas and on the TreeView side as a folder structure in the sidebar.
 
 ```
 .
