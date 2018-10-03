@@ -70,3 +70,12 @@ The previously parsed sketch file is then emitted in the state of the applicatio
 
 The SketchContainer and TreeView will use the same layer hierarchy as the sketch file to, on the SketchContainer side display form in the canvas with SketchLayer and SketchPage and on the TreeView side as a the folder structure on the sidebar.
 
+```
+.
++-- SketchContainer
+    +-- TreeViwer
+    +-- SketchPage
+       +-- SketchLayer
+           +-- SketchLayer
+               +-- ...
+```
