@@ -11,4 +11,9 @@ xLayer is designed to do the following:
 
 # How do xLayers work ?
 
-## TODO
+Every project critical features reside inside /src/app/editor/viewer/lib.
+
+At the root of the library we can find several view components include public components: SketchDropZone, SketchSettingContainer, SketchEditorContainer, SketchContainer and SketchTreeView.
+Those imported by the editor component to compose the final view page.
+
+## Sketch file processing
