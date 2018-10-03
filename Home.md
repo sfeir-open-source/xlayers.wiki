@@ -13,7 +13,51 @@ xLayer is designed to do the following:
 
 Every project critical features reside inside /src/app/editor/viewer/lib.
 
-At the root of the library we can find several view components include public components: SketchDropZone, SketchSettingContainer, SketchEditorContainer, SketchContainer and SketchTreeView.
+At the root of the library are several UI components, including public components: SketchDropZone, SketchSettingContainer, SketchEditorContainer, SketchContainer and SketchTreeView.
 Those imported by the editor component to compose the final view page.
 
 ## Sketch file processing
+
+The SketchContainer component is responsible for listening to the input file emitted by SketchDropZone and then delegate the file to the SketchService for processing.
+
+A Sketch file type is a zip container composed of a recurrent folder structure as:
+```
+.
++-- pages/
+|   *.json
++-- previews/
+|   +--preview.png
++-- meta.json
++-- user.json
+```
+
+The meta.json file is the entrypoint of the file responsible of describing the sketch project. And referencing all pages files present in the pages folder by their hash at the "pagesAndArtboards" key.
+```json
+{
+  "commit": "String",
+  "pagesAndArtboards": {
+    "*": {
+      "name": "String",
+      "artboards": {}
+    }
+  },
+  "version": "Number",
+  "fonts": ["String"],
+  "compatibilityVersion": "Number",
+  "app": "String",
+  "autosaved": "Number",
+  "variant": "String",
+  "created": {
+    "commit": "String",
+    "appVersion": "String",
+    "build": "Number",
+    "app": "String",
+    "compatibilityVersion": "Number",
+    "version": "Number",
+    "variant": "String"
+  },
+  "saveHistory": ["String"],
+  "appVersion": "String",
+  "build": "Number"
+}
+```
