@@ -64,7 +64,7 @@ The meta.json file is the entrypoint of the file responsible of describing the s
 
 The page file include a root object defining the page information and a recursive tree of layer describing the disposition and other properties of a form in space hierarchically.
 
-## Sketch canvas displayer
+## Sketch displayer
 
 The previously parsed sketch file is then emitted in the state of the application listened to by SketchContainer and TreeView components.
 
