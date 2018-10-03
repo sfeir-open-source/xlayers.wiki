@@ -34,35 +34,45 @@ A Sketch file type is a zip container composed of a recurrent folder structure a
 The meta.json file is the entrypoint of the file responsible of describing the sketch project. And referencing all pages files present in the pages folder by their hash at the "pagesAndArtboards" key.
 ```json
 {
-  "commit": "String",
+  [...]
   "pagesAndArtboards": {
     "*": {
       "name": "String",
       "artboards": {}
     }
   },
-  "version": "Number",
-  "fonts": ["String"],
-  "compatibilityVersion": "Number",
-  "app": "String",
-  "autosaved": "Number",
-  "variant": "String",
-  "created": {
-    "commit": "String",
-    "appVersion": "String",
-    "build": "Number",
-    "app": "String",
-    "compatibilityVersion": "Number",
-    "version": "Number",
-    "variant": "String"
-  },
-  "saveHistory": ["String"],
-  "appVersion": "String",
-  "build": "Number"
+  [...]
 }
 ```
 
 The page file include a root object defining the page information and a recursive tree of layer describing the disposition and other properties of a form in space hierarchically.
+
+```json
+{
+  "_class": "String",
+  [...]
+  "frame": {
+    "_class": "String",
+    "constrainProportions": "Boolean",
+    "height": "Number",
+    "width": "Number",
+    "x": "Number",
+    "y": "Number"
+  },
+  [...]
+  "style": {
+    "_class": "style",
+    [...]
+  },
+  "layers": {
+    "_class": "group",
+    [...]
+    "layers": {
+      [...]
+    }
+  }
+}
+```
 
 ## Sketch displayer
 
