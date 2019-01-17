@@ -1,7 +1,9 @@
 # Retro-compatibility
 
-All SketchApp file version above 49 are officially supported but are placed under the legacy support scope. The consequence is that the result may differ a little from the original sketch, such as a known issue about missing text.
-Our principale focus is to provide the best result for the latest Sketch version.
+All versions of SketchApp files greater than 49 are officially supported. That said, our main objective is still  to provide the best result only for the latest version of Sketch.
+Above the version 50, the result can differ slightly from the original sketch, for example a known problem with missing text.
+
+To upgrade your Sketch file you just have to re-save it with the newest SketchApp.
 
 # Compatibility table
 
